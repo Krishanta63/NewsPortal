@@ -9,19 +9,18 @@ const News = ({ country, category, articles, setArticles }) => {
   const fetchAllNews = async () => {
     try {
       setLoading(true);
+
       const res = await axios.get(
-        `https://newsapi.org/v2/top-headlines?country=${country}&category=${category}&apiKey=${import.meta.env.VITE_API_KEY}`,
+        `https://gnews.io/api/v4/top-headlines?category=${category}&country=${country}&lang=en&max=10&apikey=${import.meta.env.VITE_API_KEY}`,
       );
 
       setArticles(res.data.articles);
-      console.log(res.data.articles);
     } catch (error) {
-      console.log(error);
+      console.log(error.response?.data || error);
     } finally {
       setLoading(false);
     }
   };
-
   useEffect(() => {
     fetchAllNews();
   }, [category]);
